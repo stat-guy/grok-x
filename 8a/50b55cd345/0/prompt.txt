@@ -1,0 +1,1 @@
+please review the latest version of the skill located at <~/.grok/skill/grok-x> modify this folder accordingly, update the readme.md file accordingly and then using the gh cli tool push the update git repository to my github page https://github.com/stat-guy/grok-x
