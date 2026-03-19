@@ -16,6 +16,18 @@ Real-time X (Twitter) intelligence using Grok's native `x_search` tool via the R
 
 ---
 
+## Pre-loaded Context
+
+The following run at invocation time — use this data directly rather than running extra commands:
+
+!date -u +"%Y-%m-%dT%H:%M:%SZ"
+!~/.claude/skills/grok-x/.venv/bin/python3 -c "import openai; print('grok_x venv: ok (openai==' + openai.__version__ + ')')" 2>/dev/null || echo "grok_x venv: MISSING — run install.sh"
+![[ -n "$XAI_API_KEY" ]] && echo "XAI_API_KEY: set (${#XAI_API_KEY} chars)" || echo "XAI_API_KEY: MISSING — add to ~/.claude/settings.json env block"
+
+Use the injected UTC time to compute concrete `--from`/`--to` date flags whenever the user says "recent", "this week", "today", "last N days", etc. Never fall back to training-data dates.
+
+---
+
 ## Tool combinations
 
 | Mode | Tools activated | Best for |

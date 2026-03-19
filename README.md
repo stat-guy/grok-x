@@ -293,12 +293,26 @@ The following limitations come from the xAI API:
 
 ---
 
+## Shell Injection Pre-loading (Claude Code)
+
+The Claude Code skill (`SOURCE_CLAUDE_SKILL.md`) uses Claude Code's `!command` shell injection syntax to pre-load context at invocation time, before any user query is processed.
+
+| Injection | Command | Eliminates |
+|-----------|---------|------------|
+| UTC time | `date -u +"%Y-%m-%dT%H:%M:%SZ"` | Training-data date drift on relative queries ("recent", "this week", "today") |
+| Venv health | `python3 -c "import openai; ..."` | Silent broken-install failures mid-session |
+| API key check | `[[ -n "$XAI_API_KEY" ]]` | Unclear auth errors after making API calls |
+
+The UTC timestamp is especially important for a real-time search tool: without it, Claude may compute `--from`/`--to` date flags against its training cutoff rather than the current date.
+
+---
+
 ## File structure
 
 | File | Purpose |
 |------|---------|
 | `SKILL.md` | Grok-native skill definition (prompt-based, no script needed) |
-| `SOURCE_CLAUDE_SKILL.md` | Claude Code skill definition (references Python script) |
+| `SOURCE_CLAUDE_SKILL.md` | Claude Code skill definition (references Python script, includes shell injection pre-loading) |
 | `grok_x.py` | Python helper script for Claude Code integration |
 | `install.sh` | One-line installer for Claude Code |
 
